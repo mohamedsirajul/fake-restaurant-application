@@ -7,15 +7,23 @@ const CartContext = createContext(null);
 function loadCart() {
   try {
     const raw = localStorage.getItem(CART_KEY);
-    if (!raw) return { restaurantId: null, restaurantName: null, items: [] };
+    if (!raw) return { restaurants: [] };
     const parsed = JSON.parse(raw);
+    // Migrate old format to new multi-restaurant format
+    if (parsed.restaurantId && parsed.items) {
+      return {
+        restaurants: [{
+          restaurantId: parsed.restaurantId,
+          restaurantName: parsed.restaurantName ?? 'Restaurant',
+          items: parsed.items,
+        }],
+      };
+    }
     return {
-      restaurantId: parsed.restaurantId ?? null,
-      restaurantName: parsed.restaurantName ?? null,
-      items: Array.isArray(parsed.items) ? parsed.items : [],
+      restaurants: Array.isArray(parsed.restaurants) ? parsed.restaurants : [],
     };
   } catch {
-    return { restaurantId: null, restaurantName: null, items: [] };
+    return { restaurants: [] };
   }
 }
 
@@ -41,68 +49,98 @@ export function CartProvider({ children }) {
     const itemIdVal = itemID ?? id ?? nameVal;
 
     setCartState((prev) => {
-      if (prev.restaurantId && prev.restaurantId !== String(restaurantId)) {
-        if (window.confirm('Your cart has items from another restaurant. Replace with this restaurant?')) {
-          return {
-            restaurantId: String(restaurantId),
-            restaurantName: restaurantName ?? prev.restaurantName,
-            items: [{ itemId: itemIdVal, itemName: nameVal, price: priceVal, quantity: 1 }],
-          };
-        }
-        return prev;
-      }
-      const existing = prev.items.find((i) => (i.itemId ?? i.itemName) === (itemIdVal ?? nameVal));
-      let newItems;
-      if (existing) {
-        newItems = prev.items.map((i) =>
-          (i.itemId ?? i.itemName) === (itemIdVal ?? nameVal)
-            ? { ...i, quantity: (i.quantity || 1) + 1 }
-            : i
+      const rid = String(restaurantId);
+      const rname = restaurantName ?? 'Restaurant';
+      const restIndex = prev.restaurants.findIndex((r) => String(r.restaurantId) === rid);
+
+      let restaurants;
+      if (restIndex >= 0) {
+        const rest = prev.restaurants[restIndex];
+        const existing = rest.items.find((i) => (i.itemId ?? i.itemName) === (itemIdVal ?? nameVal));
+        const newItems = existing
+          ? rest.items.map((i) =>
+              (i.itemId ?? i.itemName) === (itemIdVal ?? nameVal)
+                ? { ...i, quantity: (i.quantity || 1) + 1 }
+                : i
+            )
+          : [...rest.items, { itemId: itemIdVal, itemName: nameVal, price: priceVal, quantity: 1 }];
+
+        restaurants = prev.restaurants.map((r, i) =>
+          i === restIndex ? { ...r, items: newItems } : r
         );
       } else {
-        newItems = [...prev.items, { itemId: itemIdVal, itemName: nameVal, price: priceVal, quantity: 1 }];
+        restaurants = [
+          ...prev.restaurants,
+          {
+            restaurantId: rid,
+            restaurantName: rname,
+            items: [{ itemId: itemIdVal, itemName: nameVal, price: priceVal, quantity: 1 }],
+          },
+        ];
       }
-      return {
-        restaurantId: String(restaurantId),
-        restaurantName: restaurantName ?? prev.restaurantName,
-        items: newItems,
-      };
+      return { restaurants };
     });
   };
 
-  const updateQuantity = (itemNameOrId, delta) => {
+  const isItemMatch = (i, itemKey) => {
+    const id = i.itemId ?? i.itemName;
+    const name = i.itemName ?? i.itemId;
+    return id === itemKey || name === itemKey || String(id) === String(itemKey);
+  };
+
+  const updateQuantity = (restaurantId, itemKey, delta) => {
     setCartState((prev) => {
-      const newItems = prev.items
-        .map((i) => {
-          const match = (i.itemId ?? i.itemName) === itemNameOrId;
-          if (!match) return i;
-          const qty = Math.max(0, (i.quantity || 1) + delta);
-          return qty === 0 ? null : { ...i, quantity: qty };
+      const rid = String(restaurantId);
+      const newRestaurants = prev.restaurants
+        .map((r) => {
+          if (String(r.restaurantId) !== rid) return r;
+          const newItems = r.items
+            .map((i) => {
+              if (!isItemMatch(i, itemKey)) return i;
+              const qty = Math.max(0, (i.quantity || 1) + delta);
+              return qty === 0 ? null : { ...i, quantity: qty };
+            })
+            .filter(Boolean);
+          return newItems.length === 0 ? null : { ...r, items: newItems };
         })
         .filter(Boolean);
-      if (newItems.length === 0) {
-        return { restaurantId: null, restaurantName: null, items: [] };
-      }
-      return { ...prev, items: newItems };
+      return { restaurants: newRestaurants };
     });
   };
 
-  const removeFromCart = (itemNameOrId) => {
+  const removeFromCart = (restaurantId, itemKey) => {
     setCartState((prev) => {
-      const newItems = prev.items.filter((i) => (i.itemId ?? i.itemName) !== itemNameOrId);
-      if (newItems.length === 0) {
-        return { restaurantId: null, restaurantName: null, items: [] };
-      }
-      return { ...prev, items: newItems };
+      const rid = String(restaurantId);
+      const newRestaurants = prev.restaurants
+        .map((r) => {
+          if (String(r.restaurantId) !== rid) return r;
+          const newItems = r.items.filter((i) => !isItemMatch(i, itemKey));
+          return newItems.length === 0 ? null : { ...r, items: newItems };
+        })
+        .filter(Boolean);
+      return { restaurants: newRestaurants };
     });
+  };
+
+  const removeRestaurantFromCart = (restaurantId) => {
+    setCartState((prev) => ({
+      restaurants: prev.restaurants.filter((r) => String(r.restaurantId) !== String(restaurantId)),
+    }));
   };
 
   const clearCart = () => {
-    setCartState({ restaurantId: null, restaurantName: null, items: [] });
+    setCartState({ restaurants: [] });
   };
 
-  const cartCount = cart.items.reduce((sum, i) => sum + (i.quantity || 1), 0);
-  const cartTotal = cart.items.reduce((sum, i) => sum + (i.price || 0) * (i.quantity || 1), 0);
+  const cartCount = cart.restaurants.reduce(
+    (sum, r) => sum + r.items.reduce((s, i) => s + (i.quantity || 1), 0),
+    0
+  );
+  const cartTotal = cart.restaurants.reduce(
+    (sum, r) =>
+      sum + r.items.reduce((s, i) => s + (i.price || 0) * (i.quantity || 1), 0),
+    0
+  );
 
   return (
     <CartContext.Provider
@@ -111,6 +149,7 @@ export function CartProvider({ children }) {
         addToCart,
         updateQuantity,
         removeFromCart,
+        removeRestaurantFromCart,
         clearCart,
         cartCount,
         cartTotal,
