@@ -1,0 +1,1002 @@
+/* Zomato-inspired Light Theme */
+:root {
+  --bg: #fff;
+  --bg-secondary: #f8f8f8;
+  --bg-card: #fff;
+  --bg-input: #f4f4f5;
+  --border: #e8e8e8;
+  --text: #1c1c1c;
+  --text-muted: #696969;
+  --text-light: #8a8a8a;
+  --accent: #e23744;
+  --accent-hover: #cb2d39;
+  --accent-light: rgba(226, 55, 68, 0.08);
+  --success: #24963f;
+  --error: #e23744;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Proxima Nova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* Navbar - Zomato style */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.nav-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.nav-brand:hover {
+  color: var(--accent-hover);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-links .badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  margin-left: 0.25rem;
+}
+
+.nav-logout {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.4rem 0.8rem;
+}
+
+.nav-logout:hover {
+  color: var(--error);
+}
+
+.main {
+  min-height: calc(100vh - 56px);
+  background: var(--bg-secondary);
+}
+
+/* Page layouts */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Auth pages */
+.auth-page {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--bg-secondary);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.auth-card h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  color: var(--text);
+}
+
+.auth-subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-form input {
+  max-width: none;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.auth-footer {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.auth-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Home page - Zomato hero */
+.home-page {
+  padding: 0;
+}
+
+.home-hero {
+  background: linear-gradient(135deg, #e23744 0%, #cb2d39 100%);
+  color: #fff;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-radius: 0 0 24px 24px;
+}
+
+.home-hero h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.home-hero p {
+  font-size: 1.15rem;
+  margin: 0 0 2rem;
+  opacity: 0.95;
+}
+
+.home-search-box {
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.home-search-box input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: var(--bg-input);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 0.875rem 1.75rem;
+  background: #fff;
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.home-btn:hover {
+  background: rgba(255,255,255,0.9);
+  transform: translateY(-2px);
+}
+
+.home-btn.primary {
+  background: #fff;
+  color: var(--accent);
+}
+
+.home-btn.secondary {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+
+.home-btn.secondary:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.home-btn.admin {
+  background: #ff6b35;
+  border-color: #ff6b35;
+  color: #fff;
+}
+
+.home-btn.admin:hover {
+  background: #e55a2b;
+}
+
+/* Restaurant cards - Zomato style */
+.restaurant-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s;
+}
+
+.restaurant-card-link:hover {
+  transform: translateY(-4px);
+}
+
+.restaurant-card-link:hover .restaurant-card {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  border-color: var(--accent);
+}
+
+.restaurant-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+  border: 1px solid var(--border);
+  height: 100%;
+}
+
+.restaurant-card-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.restaurant-card-image {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  background: var(--bg-input);
+  transition: transform 0.3s;
+}
+
+.restaurant-card-link:hover .restaurant-card-image {
+  transform: scale(1.05);
+}
+
+.restaurant-card-cuisine {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.restaurant-card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.restaurant-card-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.restaurant-card-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.restaurant-card-cta {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+
+.restaurant-card-link:hover .restaurant-card-cta {
+  transform: translateX(4px);
+}
+
+.products-loading,
+.products-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+}
+
+.products-loading .spinner {
+  margin: 0 auto 1rem;
+}
+
+/* Products page - Zomato layout */
+.products-page {
+  max-width: 1400px;
+}
+
+.products-hero {
+  background: linear-gradient(135deg, #e23744 0%, #cb2d39 100%);
+  color: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(226, 55, 68, 0.25);
+}
+
+.products-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.85rem;
+  font-weight: 800;
+}
+
+.products-hero p {
+  margin: 0;
+  opacity: 0.95;
+  font-size: 1.05rem;
+}
+
+.restaurants-grid-zomato {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.restaurant-list {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  height: fit-content;
+  position: sticky;
+  top: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.restaurant-list h3 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.restaurant-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.restaurant-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  background: var(--bg-input);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  transition: all 0.2s;
+}
+
+.restaurant-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+.restaurant-btn.active {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.menu-section {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.menu-sort select {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: var(--bg-input);
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card-body {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.product-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0.35rem 0;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.product-price {
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.btn-add-cart {
+  margin-top: auto;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-add-cart:hover {
+  background: var(--accent-hover);
+}
+
+.select-restaurant-prompt {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+}
+
+.loading-text,
+.empty-text {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+.cart-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(226, 55, 68, 0.4);
+  transition: transform 0.2s;
+}
+
+.cart-float:hover {
+  transform: scale(1.05);
+  color: #fff;
+}
+
+/* Forms & buttons */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+  width: 100%;
+  max-width: 280px;
+  padding: 0.65rem 1rem;
+  margin: 0 0.5rem 0.5rem 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  padding: 0.65rem 1.25rem;
+  margin: 0 0.25rem 0.25rem 0;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card h2 {
+  margin: 0;
+  padding: 1rem 1.5rem;
+  font-size: 1.2rem;
+  background: var(--accent-light);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.card-inner {
+  padding: 1.5rem;
+}
+
+.card-item {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.message {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+}
+
+.message:not(:empty) {
+  background: rgba(36, 150, 63, 0.1);
+  color: var(--success);
+}
+
+.message.error {
+  background: rgba(226, 55, 68, 0.1);
+  color: var(--error);
+}
+
+.form-group { margin-bottom: 1rem; }
+.form-group h3 { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--text-muted); }
+.form-group label { display: block; margin-bottom: 0.35rem; font-size: 0.9rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.checkbox-label { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.checkbox-label input { width: auto; margin: 0; }
+
+/* Admin */
+.admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab-btn.active { background: var(--accent); }
+.form-inline { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.btn-danger { background: var(--error); }
+.restaurants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+
+/* Order page */
+.order-content { padding: 1.5rem; }
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-item-name { font-weight: 600; }
+.cart-item-price { color: var(--success); font-weight: 600; }
+.cart-item-actions button { margin: 0 0.2rem; }
+.btn-remove { background: transparent !important; color: var(--text-muted) !important; }
+.btn-remove:hover { color: var(--error) !important; }
+.order-total { padding: 1rem 0; font-size: 1.25rem; font-weight: 700; }
+.order-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.btn-link:hover { text-decoration: underline; }
+.empty-cart { text-align: center; padding: 4rem 2rem; }
+
+/* Loading */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  z-index: 9999;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Restaurant Menu Page - New dedicated page */
+.restaurant-menu-page {
+  min-height: 100%;
+  padding-bottom: 4rem;
+}
+
+.restaurant-menu-header {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  margin: -1.5rem -1rem 0;
+}
+
+.restaurant-menu-header-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.restaurant-menu-header-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.restaurant-menu-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+}
+
+.restaurant-menu-header-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 1.5rem;
+  color: #fff;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.back-link {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  width: fit-content;
+}
+
+.back-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.restaurant-menu-header-content h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.35rem;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.restaurant-address {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin: 0 0 0.5rem;
+}
+
+.restaurant-cuisine-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+}
+
+.restaurant-menu-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 0;
+}
+
+.menu-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.menu-toolbar h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.menu-sort-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-sort-control label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.menu-sort-control select {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font-weight: 500;
+}
+
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.menu-product-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.menu-product-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent);
+}
+
+.menu-product-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.menu-product-image {
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: var(--bg-input);
+}
+
+.menu-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-product-body {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-product-body h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.menu-product-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.menu-product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu-product-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.menu-product-footer .btn-add-cart {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+
+.menu-page-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.menu-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+}
+
+.menu-empty a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu-empty a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .products-layout { grid-template-columns: 1fr; }
+  .restaurant-list { position: static; }
+  .restaurants-grid-zomato { grid-template-columns: 1fr; gap: 1.25rem; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .restaurant-menu-header { height: 220px; }
+  .restaurant-menu-header-content h1 { font-size: 1.5rem; }
+  .menu-items-grid { grid-template-columns: 1fr; }
+  .products-hero h1 { font-size: 1.5rem; }
+}
